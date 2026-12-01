@@ -70,14 +70,13 @@ El APK compilado se publica en la sección **Releases** del repositorio.
 
 ## Créditos
 
-- Concepto, diseño de la sala, código, trajinera, texturas y sonidos: **[TU NOMBRE COMPLETO]**, con asistencia de IA (ver abajo).
+- Concepto, diseño de la sala, código, trajinera, texturas y sonidos: Rosaura Quintana Fenochio, con asistencia de Claude (ver abajo).
 - **«Pet Axolotl»** de [I'mAiden](https://sketchfab.com/aideniscrossing), [Sketchfab](https://sketchfab.com/3d-models/pet-axolotl-a770545d3fd04afdb9649a03bb0f173e), licencia [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Modificado: se quitó la peana y se redujeron las texturas.
-- **«DNA»** de [Holoxica](https://sketchfab.com/holoxica), [Sketchfab](https://sketchfab.com/3d-models/dna-60e95170b37549e3b45ee490b74bb112), licencia [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Modificado: geometría reducida de 408 mil a 35 mil triángulos.
-- Trajinera modelada por script en **Blender** (`Recursos/blender/modelos.py`).
-- Texturas (duela, aplanado, talavera, mármol, alfombra) generadas con **Python/NumPy** (`Recursos/texturas/generar.py`).
-- Sonidos sintetizados con **Python/NumPy** (`Recursos/audio-src/sintetizar.py`).
-- Narración generada con la voz neuronal **es-MX-DaliaNeural** (Microsoft) mediante `edge-tts` (`Recursos/voz/narrar.py`).
-- Fotografía aérea de Xochimilco en la ventana: **[FUENTE / AUTOR DE LA FOTO]**.
+- «DNA» de [Holoxica](https://sketchfab.com/holoxica), [Sketchfab](https://sketchfab.com/3d-models/dna-60e95170b37549e3b45ee490b74bb112), licencia [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Modificado: geometría reducida de 408 mil a 35 mil triángulos.
+- Trajinera modelada por script en Blender (`Recursos/blender/modelos.py`).
+- Texturas (duela, aplanado, talavera, mármol, alfombra) generadas con Python/NumPy (`Recursos/texturas/generar.py`).
+- Sonidos sintetizados con Python/NumPy (`Recursos/audio-src/sintetizar.py`).
+- Narración generada con la voz neuronal es-MX-DaliaNeural (Microsoft) mediante `edge-tts` (`Recursos/voz/narrar.py`).
 - Bibliotecas: [A-Frame](https://aframe.io) (MIT), Unity XR Interaction Toolkit, OpenXR Plugin y glTFast (Unity Companion License / Apache 2.0), TextMeshPro.
 - Datos sobre el ajolote: CONABIO, Lista Roja de la UICN (*Ambystoma mexicanum*, en peligro crítico), Zambrano et al. (2007) sobre la densidad poblacional en Xochimilco y Nowoshilow et al. (2018), *Nature* 554.
 
