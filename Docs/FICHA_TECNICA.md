@@ -1,11 +1,11 @@
 # Ficha técnica · Micromuseo del Ajolote
 
-**Autor:** [TU NOMBRE COMPLETO] · **Materia:** Realidad Virtual y Aumentada · **Entrega:** 3 de diciembre de 2026
-**Repositorio:** https://github.com/antoniogc984-alt/micromuseo-ajolote · **Versión web:** https://antoniogc984-alt.github.io/micromuseo-ajolote/
+**Autora:** Rosaura Quintana Fenochio · **Materia:** Realidad Virtual y Aumentada · **Fecha de entrega:** 03 de diciembre de 2026
+**Repositorio:** https://github.com/rosauraaa/museo-ajolotes-realidad.git · **Versión web:** https://rosauraaa.github.io/museo-ajolotes-realidad/
 
 ## Objetivo
 
-Crear un micromuseo inmersivo y breve (de 2 a 3 minutos) donde la persona visitante conozca al ajolote de Xochimilco a través de tres piezas: el animal, su capacidad de regeneración y su hábitat amenazado. Al seleccionar una pieza, esta vuela al centro, se agranda, muestra su ficha debajo y una voz la narra. Se hacen dos implementaciones para el Meta Quest 2: una aplicación Android hecha en Unity y una experiencia WebXR hecha con A-Frame. Ambas comparten diseño, modelos, sonidos y textos.
+Crear un micromuseo inmersivo en el cual el visitante conozca al ajolote de Xochimilco a través de tres piezas: el animal, su capacidad de regeneración y su hábitat amenazado. Al seleccionar una pieza, esta vuela al centro, se agranda, muestra su ficha debajo y una voz la narra. Se hacen dos implementaciones para el Meta Quest 2: una aplicación Android hecha en Unity y una experiencia WebXR hecha con A-Frame. Ambas comparten diseño, modelos, sonidos y textos.
 
 ## Controles
 
@@ -51,11 +51,11 @@ Posición fija y sin desplazamiento. Las piezas quedan a unos 2 m, en un arco fr
 
 ## Créditos
 
-«Pet Axolotl» de I'mAiden y «DNA» de Holoxica (Sketchfab, CC BY 4.0, ambos optimizados). La trajinera, las texturas y los sonidos se crearon por código para este proyecto (`Recursos/`). Voz: es-MX-DaliaNeural (edge-tts). Foto de la ventana: [FUENTE]. A-Frame (MIT); Unity XRI, OpenXR y glTFast. Información: CONABIO, Lista Roja de la UICN y Nowoshilow et al. (2018), *Nature* 554: 50-55.
+«Pet Axolotl» de I'mAiden y «DNA» de Holoxica (Sketchfab, CC BY 4.0, ambos optimizados). La trajinera, las texturas y los sonidos se crearon por código para este proyecto (`Recursos/`). Voz: es-MX-DaliaNeural (edge-tts) . A-Frame (MIT); Unity XRI, OpenXR y glTFast. Información: CONABIO, Lista Roja de la UICN y Nowoshilow et al. (2018), *Nature* 554: 50-55.
 
 ## Uso de IA
 
-Se usó **Claude** (Anthropic) como asistente de programación para: (1) el script de Blender que modela el ajolote, la hélice de ADN y la trajinera; (2) la síntesis de sonidos; (3) la escena A-Frame y su lógica; (4) los scripts de Unity, incluido el constructor automático de la escena; (5) el borrador de esta documentación. Las propuestas se revisaron con renders y pruebas automatizadas, y se corrigieron (ver la bitácora). La validación en el visor la hice yo.
+Se usó **Claude** (Anthropic) como asistente de programación para: (1) el script de Blender que modela el ajolote, la hélice de ADN y la trajinera; (2) la síntesis de sonidos; (3) la escena A-Frame y su lógica; (4) los scripts de Unity, incluido el constructor automático de la escena; (5) el borrador de esta documentación. Las propuestas se revisaron con renders y pruebas automatizadas, y se corrigierieron. La validación en el visor la hice por mi cuenta.
 
 ## Problemas resueltos
 
@@ -68,4 +68,4 @@ Se usó **Claude** (Anthropic) como asistente de programación para: (1) el scri
 | El audio web no suena sin interacción | Botón «Iniciar experiencia» que reanuda el `AudioContext` |
 | ADN de 408 mil triángulos (demasiado para el Quest) | Reducción a 35 mil con Blender (Decimate) |
 | Unity ignoraba la posición de los TextMeshPro 3D | Cada texto va dentro de un contenedor que lleva la posición |
-| [Agregar los problemas encontrados al probar en el visor] | |
+| Dificultad para hacer la conexión de los mandos| |
