@@ -5,10 +5,9 @@ Experiencia breve de realidad virtual para **Meta Quest 2** sobre el ajolote de 
 | Versión | Tecnología | Cómo se usa |
 |---|---|---|
 | **Unity** (`Unity/`) | Unity 6000.6 + OpenXR + XR Interaction Toolkit 3.7 | APK Android instalada en el visor |
-| **Web** (`Web/`) | HTML + JavaScript + A-Frame 1.8 / WebXR | Abrir en el navegador del Quest: **https://antoniogc984-alt.github.io/micromuseo-ajolote/** |
+| **Web** (`Web/`) | HTML + JavaScript + A-Frame 1.8 / WebXR | Abrir en el navegador del Quest: **https://rosauraaa.github.io/museo-ajolotes-realidad/** |
 
-## La experiencia (2 a 3 minutos)
-
+## La experiencia 
 1. **Bienvenida**: panel con instrucciones breves y botón *Comenzar*.
 2. **Tres piezas** frente a la persona, accesibles desde una posición fija:
    - **El ajolote**: modelo texturizado del *Ambystoma mexicanum* (neotenia, branquias externas).
