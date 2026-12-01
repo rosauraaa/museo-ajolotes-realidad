@@ -68,4 +68,4 @@ Se usó **Claude** (Anthropic) como asistente de programación para: (1) el scri
 | El audio web no suena sin interacción | Botón «Iniciar experiencia» que reanuda el `AudioContext` |
 | ADN de 408 mil triángulos (demasiado para el Quest) | Reducción a 35 mil con Blender (Decimate) |
 | Unity ignoraba la posición de los TextMeshPro 3D | Cada texto va dentro de un contenedor que lleva la posición |
-| Dificultad para hacer la conexión de los mandos| |
+| Dificultad para hacer la conexión de los mandos| Colocarles las pilas porque no traían |
