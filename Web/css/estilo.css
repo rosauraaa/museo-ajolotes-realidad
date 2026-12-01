@@ -1,0 +1,42 @@
+:root {
+  --fondo: #10302F;
+  --rosa: #F6B3C2;
+  --texto: #E3F1EE;
+}
+
+html, body { margin: 0; height: 100%; background: var(--fondo); }
+
+.inicio {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(circle at 30% 20%, #1F5753, var(--fondo) 70%);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--texto);
+}
+.inicio.oculto { display: none; }
+
+.tarjeta {
+  max-width: 520px;
+  text-align: center;
+  line-height: 1.5;
+}
+.tarjeta h1 { margin: 0.2em 0 0.4em; font-size: clamp(1.8rem, 6vw, 2.6rem); color: #fff; }
+.etiqueta { margin: 0; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--rosa); }
+.nota { font-size: 0.9rem; opacity: 0.75; }
+
+#btn-iniciar {
+  margin: 1.2em 0 0.6em;
+  padding: 0.9em 2.2em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rosa);
+  color: var(--fondo);
+  font: 700 1.2rem/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+#btn-iniciar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

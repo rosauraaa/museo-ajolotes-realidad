@@ -1,0 +1,42 @@
+{
+  "titulo": "Micromuseo del Ajolote",
+  "bienvenida": {
+    "titulo": "Micromuseo del Ajolote",
+    "texto": "Bienvenida, bienvenido. Frente a ti hay tres piezas sobre el ajolote de Xochimilco. Apunta a cada una con el control y presiona el gatillo para descubrirla. Explora las tres para completar el recorrido.",
+    "boton": "Comenzar"
+  },
+  "piezas": [
+    {
+      "id": "ajolote",
+      "titulo": "El ajolote",
+      "subtitulo": "Ambystoma mexicanum",
+      "texto": "Es una salamandra que pasa toda su vida en el agua y conserva su forma juvenil: a esto se le llama neotenia. Las «plumas» rosadas de su cabeza son branquias externas con las que respira.",
+      "color": "#F6B3C2"
+    },
+    {
+      "id": "adn",
+      "titulo": "Regeneración",
+      "subtitulo": "Un superpoder estudiado en todo el mundo",
+      "texto": "Puede regenerar patas, cola, partes del corazón y hasta del cerebro sin dejar cicatriz. Su genoma es unas diez veces más grande que el humano, y la ciencia lo estudia para entender cómo sanar tejidos.",
+      "color": "#3FC1C9"
+    },
+    {
+      "id": "trajinera",
+      "titulo": "Xochimilco",
+      "subtitulo": "Su único hogar en libertad",
+      "texto": "Solo vive de forma silvestre en los canales de Xochimilco, en la Ciudad de México. La contaminación y los peces invasores lo tienen en peligro crítico. Las chinampas tradicionales le ofrecen refugio.",
+      "color": "#F2C14E"
+    }
+  ],
+  "cierre": {
+    "titulo": "¡Recorrido completado!",
+    "texto": "Exploraste las tres piezas. Su nombre viene del náhuatl axolotl, ligado al dios Xólotl. Cuidar el agua de Xochimilco es cuidar al ajolote.",
+    "boton": "Volver a empezar"
+  },
+  "controles": {
+    "progreso": "Piezas exploradas",
+    "reiniciar": "Reiniciar",
+    "silenciar": "Silenciar",
+    "activarSonido": "Activar sonido"
+  }
+}

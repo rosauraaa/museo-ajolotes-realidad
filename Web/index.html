@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Micromuseo del Ajolote · WebXR</title>
+  <meta name="description" content="Micromuseo inmersivo sobre el ajolote de Xochimilco, hecho con A-Frame y WebXR para Meta Quest 2.">
+  <link rel="icon" href="assets/img/icono.svg">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/vendor/aframe-1.8.0.min.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/museo.js"></script>
+</head>
+<body>
+  <!-- Pantalla previa: la acción explícita habilita el audio y entra a VR -->
+  <div id="inicio" class="inicio">
+    <div class="tarjeta">
+      <p class="etiqueta">Realidad virtual · WebXR</p>
+      <h1>Micromuseo del Ajolote</h1>
+      <p>Tres piezas sobre el ajolote de Xochimilco. Apunta con el control y presiona el gatillo: cada pieza vuela hacia ti y una voz te cuenta su historia.</p>
+      <button id="btn-iniciar" type="button">Iniciar experiencia</button>
+      <p id="estado-xr" class="nota">Comprobando compatibilidad con realidad virtual…</p>
+      <p class="nota">Usa el visor sentado o de pie, en un área despejada. Si sientes mareo, quítate el visor.</p>
+    </div>
+  </div>
+
+  <a-scene
+    id="escena"
+    museo
+    renderer="colorManagement: true; antialias: true; foveationLevel: 1; toneMapping: ACESFilmic; exposure: 1.1"
+    xr-mode-ui="enabled: true"
+    webxr="referenceSpaceType: local-floor"
+    cursor="rayOrigin: mouse; fuse: false"
+    raycaster="objects: .clickable; far: 20"
+    background="color: #CFE8E6"
+    loading-screen="dotsColor: #F6B3C2; backgroundColor: #10302F">
+
+    <a-assets timeout="30000">
+      <a-asset-item id="m-ajolote" src="assets/models/ajolote.glb"></a-asset-item>
+      <a-asset-item id="m-adn" src="assets/models/adn.glb"></a-asset-item>
+      <a-asset-item id="m-trajinera" src="assets/models/trajinera.glb"></a-asset-item>
+      <img id="t-piso" src="assets/img/piso_color.jpg" crossorigin="anonymous">
+      <img id="t-piso-n" src="assets/img/piso_normal.jpg" crossorigin="anonymous">
+      <img id="t-muro" src="assets/img/muro_color.jpg" crossorigin="anonymous">
+      <img id="t-muro-n" src="assets/img/muro_normal.jpg" crossorigin="anonymous">
+      <img id="t-talavera" src="assets/img/talavera_color.jpg" crossorigin="anonymous">
+      <img id="t-marmol" src="assets/img/marmol_color.jpg" crossorigin="anonymous">
+      <img id="t-marmol-n" src="assets/img/marmol_normal.jpg" crossorigin="anonymous">
+      <img id="t-alfombra" src="assets/img/alfombra_color.jpg" crossorigin="anonymous">
+      <img id="t-alfombra-n" src="assets/img/alfombra_normal.jpg" crossorigin="anonymous">
+      <img id="t-sombra" src="assets/img/sombra.png" crossorigin="anonymous">
+      <img id="t-ventana" src="assets/img/ventana_xochimilco.jpg" crossorigin="anonymous">
+      <audio id="s-ambiente" src="assets/audio/ambiente.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-ajolote" src="assets/audio/ajolote.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-adn" src="assets/audio/adn.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-trajinera" src="assets/audio/trajinera.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-cierre" src="assets/audio/cierre.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-clic" src="assets/audio/clic.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="v-bienvenida" src="assets/voz/voz_bienvenida.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="v-ajolote" src="assets/voz/voz_ajolote.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="v-adn" src="assets/voz/voz_adn.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="v-trajinera" src="assets/voz/voz_trajinera.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="v-cierre" src="assets/voz/voz_cierre.ogg" preload="auto" crossorigin="anonymous"></audio>
+    </a-assets>
+
+    <!-- Visitante: posición fija, sin desplazamiento -->
+    <a-entity id="rig">
+      <a-entity id="camara" camera position="0 1.5 0" look-controls wasd-controls="enabled: false"></a-entity>
+      <a-entity id="mano-izq" laser-controls="hand: left" raycaster="objects: .clickable; far: 20; lineColor: #F6B3C2; lineOpacity: 0.8" vibrar></a-entity>
+      <a-entity id="mano-der" laser-controls="hand: right" raycaster="objects: .clickable; far: 20; lineColor: #F6B3C2; lineOpacity: 0.8" vibrar></a-entity>
+    </a-entity>
+
+    <!-- Iluminación: luz de cielo, sol entrando por la ventana y un foco sobre el escenario central -->
+    <a-entity light="type: hemisphere; color: #FFFFFF; groundColor: #8A6E55; intensity: 1.25"></a-entity>
+    <a-entity light="type: directional; color: #FFE9CC; intensity: 1.5" position="-2 5 -3"></a-entity>
+    <a-entity light="type: spot; color: #FFF6E8; intensity: 9; angle: 32; penumbra: 0.6; distance: 6; decay: 1.2; target: #escenario"
+              position="0 3.9 -0.6"></a-entity>
+
+    <!-- Sala amplia: 10 m de ancho, 9 m de fondo, 4 m de alto (de z = 3 a z = -6) -->
+    <a-entity id="sala" sala="ancho: 10; fondo: 9; alto: 4; zFrente: 3"></a-entity>
+
+    <!-- Escenario central: aquí vuela la pieza seleccionada -->
+    <a-entity id="escenario" position="0 1.42 -1.5">
+      <a-ring id="aro-escenario" radius-inner="0.34" radius-outer="0.37" rotation="-90 0 0" position="0 -0.2 0" visible="false"
+              material="color: #F6B3C2; emissive: #F6B3C2; emissiveIntensity: 0.8; side: double"></a-ring>
+    </a-entity>
+    <!-- Ficha de la pieza activa: debajo del modelo, inclinada hacia la persona -->
+    <a-entity id="ficha" position="0 0.86 -1.34" rotation="-24 0 0" visible="false"
+              panel="ancho: 1.15; alto: 0.5; tamTitulo: 56; tamTexto: 36"></a-entity>
+
+    <!-- Las tres piezas, en arco a 2.8 m -->
+    <a-entity id="piezas">
+      <a-entity class="pieza" pieza="id: ajolote; modelo: #m-ajolote; sonido: #s-ajolote; escala: 0.52; escalaCentro: 1.55; giro: 20; color: #F6B3C2; numero: 1"
+                position="-1.87 0 -2.08" rotation="0 42 0"></a-entity>
+      <a-entity class="pieza" pieza="id: adn; modelo: #m-adn; sonido: #s-adn; escala: 0.58; escalaCentro: 1.2; giro: 0; color: #3FC1C9; numero: 2"
+                position="0 0 -2.8" rotation="0 0 0"></a-entity>
+      <a-entity class="pieza" pieza="id: trajinera; modelo: #m-trajinera; sonido: #s-trajinera; escala: 0.62; escalaCentro: 1.45; giro: -30; color: #F2C14E; numero: 3"
+                position="1.87 0 -2.08" rotation="0 -42 0"></a-entity>
+    </a-entity>
+
+    <!-- Bienvenida y cierre ocupan el escenario central -->
+    <a-entity id="bienvenida" position="0 1.45 -1.55">
+      <a-entity id="panel-bienvenida" panel="ancho: 1.3; alto: 0.48; tamTexto: 44"></a-entity>
+      <a-entity id="btn-comenzar" boton="texto: Comenzar; ancho: 0.42; alto: 0.12" position="0 -0.33 0.01"></a-entity>
+    </a-entity>
+    <a-entity id="cierre" position="0 1.45 -1.55" visible="false">
+      <a-entity id="panel-cierre" panel="ancho: 1.3; alto: 0.5; acento: #F2C14E; tamTexto: 44"></a-entity>
+      <a-entity id="btn-otra-vez" boton="texto: Volver a empezar; ancho: 0.5; alto: 0.12" position="0 -0.34 0.01"></a-entity>
+    </a-entity>
+
+    <!-- Atril de control a la derecha: progreso, reinicio y sonido -->
+    <a-entity id="atril" position="1.2 0 -0.6" rotation="0 -52 0">
+      <a-cylinder radius="0.04" height="0.82" position="0 0.41 0" material="color: #2B2D42; metalness: 0.4; roughness: 0.5"></a-cylinder>
+      <a-cylinder radius="0.2" height="0.03" position="0 0.015 0" material="color: #2B2D42; metalness: 0.4; roughness: 0.5"></a-cylinder>
+      <a-entity position="0 0.92 0" rotation="-45 0 0" scale="0.8 0.8 0.8">
+        <a-box width="0.98" height="0.44" depth="0.03" position="0 0 -0.02" material="color: #2B2D42; roughness: 0.6"></a-box>
+        <a-entity id="panel-progreso" panel="ancho: 0.92; alto: 0.2; tamTitulo: 46; tamTexto: 40; alinear: center" position="0 0.1 0.001"></a-entity>
+        <a-entity id="btn-reiniciar" boton="texto: Reiniciar; ancho: 0.38; alto: 0.11" position="-0.22 -0.1 0.01"></a-entity>
+        <a-entity id="btn-sonido" boton="texto: Silenciar; ancho: 0.38; alto: 0.11" position="0.22 -0.1 0.01"></a-entity>
+      </a-entity>
+    </a-entity>
+
+    <!-- Ambiente, efectos y narración (no posicionales) -->
+    <a-entity id="ambiente" sound="src: #s-ambiente; loop: true; positional: false; volume: 0.3"></a-entity>
+    <a-entity id="sfx-cierre" sound="src: #s-cierre; positional: false; volume: 0.6"></a-entity>
+    <a-entity id="sfx-clic" sound="src: #s-clic; positional: false; volume: 0.5; poolSize: 3"></a-entity>
+    <a-entity id="voz-bienvenida" class="voz" sound="src: #v-bienvenida; positional: false; volume: 1"></a-entity>
+    <a-entity id="voz-ajolote" class="voz" sound="src: #v-ajolote; positional: false; volume: 1"></a-entity>
+    <a-entity id="voz-adn" class="voz" sound="src: #v-adn; positional: false; volume: 1"></a-entity>
+    <a-entity id="voz-trajinera" class="voz" sound="src: #v-trajinera; positional: false; volume: 1"></a-entity>
+    <a-entity id="voz-cierre" class="voz" sound="src: #v-cierre; positional: false; volume: 1"></a-entity>
+  </a-scene>
+</body>
+</html>
