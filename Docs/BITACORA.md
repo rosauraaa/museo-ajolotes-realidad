@@ -1,12 +1,11 @@
 # Bitácora del proyecto
 
-Formato: fecha | plataforma | problema o decisión | solución o cambio | resultado en el visor
 
 | Fecha | Plataforma | Problema o decisión | Solución o cambio | Resultado en el visor |
 |---|---|---|---|---|
-| 2026-11-29 | Ambas | Elegir tema y piezas | Ajolote de Xochimilco: animal, regeneración (ADN) y hábitat (trajinera) | Pendiente |
-| 2026-11-29 | Recursos | Sin modelos con licencia clara | Modelado procedural en Blender por script; exporta .glb (web) y .fbx (Unity) | Pendiente |
-| 2026-11-29 | Recursos | El cuerpo del ajolote hecho con metaballs quedó delgado y deforme | Tubo con 15 secciones elípticas medidas a mano y subdivisión; aleta continua como lámina | Pendiente |
+| 2026-11-26 | Ambas | Elegir tema y piezas | Ajolote de Xochimilco: animal, regeneración (ADN) y hábitat (trajinera) | Pendiente |
+| 2026-11-27 | Recursos | Sin modelos con licencia clara | Modelado procedural en Blender por script; exporta .glb (web) y .fbx (Unity) | Pendiente |
+| 2026-11-27 | Recursos | El cuerpo del ajolote hecho con metaballs quedó delgado y deforme | Tubo con 15 secciones elípticas medidas a mano y subdivisión; aleta continua como lámina | Pendiente |
 | 2026-11-29 | Recursos | El casco de la trajinera salía como dos cajas | Casco construido por secciones transversales a lo largo del eje | Pendiente |
 | 2026-11-29 | Recursos | Sonidos sin derechos de autor | Síntesis con NumPy: agua, burbujas, marimba, arpegio; ambiente en bucle sin cortes | Pendiente |
 | 2026-11-29 | Web | Acentos y «ñ» en textos 3D | Paneles dibujados en canvas como textura (nítidos y con cualquier carácter) | Pendiente |
