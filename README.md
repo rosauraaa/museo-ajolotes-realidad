@@ -58,7 +58,6 @@ Docs/                     Ficha técnica, bitácora, reflexión y guía de prueb
 
 ### Web
 - **En el Quest 2**: abrir el navegador, ir a la URL de arriba, pulsar **Iniciar experiencia** (habilita el audio y entra a VR) y aceptar el permiso de realidad virtual.
-- **En computadora** (solo ensayo): `cd Web && python3 -m http.server 8000` y abrir `http://localhost:8000`. WebXR requiere HTTPS en el visor; localhost sirve para ensayar con el mouse.
 
 ### Unity
 1. Abrir `Unity/` con **Unity 6000.6.11f1** que tenga **Android Build Support** (OpenJDK, SDK y NDK).
